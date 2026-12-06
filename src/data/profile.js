@@ -4,9 +4,9 @@
 export const profile = {
   name: "Artur Silva Araújo",
   shortName: "Artur",
-  role: "Engenharia de Software · Desenvolvimento web",
+  role: "Engenharia de Software · Desenvolvimento web · Cybersecurity",
   tagline:
-    "Estudante de Engenharia de Software. Crio sites para negócios locais e soluções com IA pela Verus, e desenvolvo projetos próprios para aprender na prática.",
+    "Estudante de Engenharia de Software e entusiasta de cybersecurity. Crio sites para negócios locais e soluções com IA pela Verus, e desenvolvo projetos próprios para aprender na prática.",
   location: "Teixeira de Freitas, BA",
   remote: "Aberto a trabalho remoto",
   email: "artursilvaaraujo31@gmail.com",
@@ -15,11 +15,13 @@ export const profile = {
   about: [
     "Estou construindo minha carreira com curiosidade, disciplina e atenção aos detalhes. Gosto de entender o problema antes de escrever código e de criar soluções fáceis de usar, manter e evoluir.",
     "Pela Verus Soluções Inteligentes, levo isso para negócios reais de Teixeira de Freitas, criando propostas de site para clínicas, academias e escolas.",
+    "Também sou entusiasta de cybersecurity. Gosto de entender como sistemas são atacados para construir software mais seguro desde o início. O Sentinel AI nasceu dessa curiosidade, e segurança de aplicações é um dos meus próximos passos de estudo.",
   ],
   highlights: [
     { label: "Fundamentos", text: "Lógica, computação e boas práticas como base técnica." },
     { label: "Produto", text: "Do requisito à publicação: desenho, código, teste e manutenção." },
     { label: "Transparência", text: "Deixo claro o que está implementado e o que ainda é demonstração." },
+    { label: "Segurança", text: "Estudo cybersecurity para pensar em proteção desde a primeira linha de código." },
   ],
   links: {
     github: "https://github.com/euartursilva",

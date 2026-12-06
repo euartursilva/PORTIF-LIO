@@ -1,4 +1,4 @@
-import { LuAccessibility, LuEye, LuLayers, LuSparkles } from "react-icons/lu";
+import { LuAccessibility, LuEye, LuLayers, LuShieldCheck, LuSparkles } from "react-icons/lu";
 import SectionHeading from "./ui/SectionHeading.jsx";
 import SkillsChart from "./SkillsChart.jsx";
 import InView from "./motion-primitives/InView.jsx";
@@ -19,6 +19,11 @@ const practice = [
     icon: LuSparkles,
     title: "Produto e integração",
     text: "Busca, revisão e exportação em CSV no Radar Local; publicação estática com GitHub Pages.",
+  },
+  {
+    icon: LuShieldCheck,
+    title: "Cybersecurity",
+    text: "Área que mais me atrai hoje. No Sentinel AI explorei como organizar arquitetura, detecção e incidentes em um painel (conceitual), e sigo estudando segurança de aplicações.",
   },
   {
     icon: LuAccessibility,

@@ -25,7 +25,7 @@ export default function About() {
             ))}
           </div>
 
-          <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {profile.highlights.map((h, i) => (
               <InView key={h.label} as="li" delay={0.2 + i * 0.12} y={16}>
                 <div className="h-full rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition-colors hover:border-neon-violet/40">
