@@ -7,7 +7,6 @@ export const profile = {
   role: "Engenharia de Software · Desenvolvimento web",
   tagline:
     "Estudante de Engenharia de Software. Crio sites para negócios locais e soluções com IA pela Verus, e desenvolvo projetos próprios para aprender na prática.",
-  status: "Aberto a estágio e vaga júnior",
   location: "Teixeira de Freitas, BA",
   remote: "Aberto a trabalho remoto",
   email: "artursilvaaraujo31@gmail.com",

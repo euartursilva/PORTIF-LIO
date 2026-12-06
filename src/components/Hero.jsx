@@ -1,14 +1,14 @@
 import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { animate, stagger } from "animejs";
-import { LuArrowDown, LuArrowUpRight, LuMapPin } from "react-icons/lu";
+import { LuArrowDown, LuMapPin } from "react-icons/lu";
 import { profile, projects } from "../data/profile.js";
 import { usePrefersReducedMotion } from "../hooks/useReducedMotion.js";
 import HeroBackground from "./HeroBackground.jsx";
 import Magnetic from "./motion-primitives/Magnetic.jsx";
 
 // Estrutura no estilo das landing pages da Watermelon UI:
-// selo de anúncio → título enorme → frase → dois botões → faixa de "quem confia".
+// título enorme → frase → dois botões → faixa de "quem confia".
 export default function Hero({ onContact }) {
   const titleRef = useRef(null);
   const spotRef = useRef(null);
@@ -59,22 +59,6 @@ export default function Hero({ onContact }) {
       />
 
       <div className="relative z-10 flex max-w-5xl flex-col items-center">
-        {/* selo de anúncio */}
-        <motion.a
-          href="#contato"
-          initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.8, ease }}
-          className="border-spin group mb-8 inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-2 text-sm text-mist"
-        >
-          <span className="relative flex size-2.5 ml-1.5">
-            <span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-emerald-400 opacity-70" />
-            <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
-          </span>
-          <span className="text-fog">{profile.status}</span>
-          <LuArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </motion.a>
-
         {/* [anime.js] cada letra é um span animado */}
         <h1
           ref={titleRef}
