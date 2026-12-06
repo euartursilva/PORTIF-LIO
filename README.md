@@ -1,40 +1,48 @@
-# Artur Silva Araújo | Portfólio
+# Portfólio · Artur Silva Araújo
 
-Portfólio de Artur Silva Araújo, estudante de Engenharia de Software e desenvolvedor em formação. O site apresenta projetos próprios, tecnologias aplicadas e formas de contato, com foco em oportunidades de estágio e posições júnior.
+Site de página única, escuro e minimalista com degradê azul/roxo neon.
+Publicado em [euartursilva.github.io/PORTIF-LIO](https://euartursilva.github.io/PORTIF-LIO/).
 
-## Acesso
+## Stack e de onde vem cada parte
 
-- Site do portfólio: [euartursilva.github.io/PORTIF-LIO](https://euartursilva.github.io/PORTIF-LIO/)
-- Todos os projetos: [github.com/euartursilva](https://github.com/euartursilva)
-- LinkedIn: [perfil profissional](https://www.linkedin.com/in/artur-silva-araújo-9614a7213)
+| Seção | Biblioteca / referência | Arquivo |
+| --- | --- | --- |
+| Hero | Layout no estilo **Watermelon UI**; nome letra por letra e fundo de partículas com **anime.js** | `src/components/Hero.jsx`, `HeroBackground.jsx` |
+| Sobre mim | **Motion Primitives** (Text Effect e In View) | `src/components/About.jsx`, `motion-primitives/` |
+| Projetos | Cards no estilo **Coconut UI**; entrada em sequência com **anime.js** | `src/components/Projects.jsx`, `ProjectCard.jsx` |
+| Habilidades | Gráfico de barras neon com tooltip no estilo **Bklit UI** | `src/components/SkillsChart.jsx` |
+| Contato | Botões no estilo **Coconut UI** + Magnetic e Glow Effect da **Motion Primitives** | `src/components/Contact.jsx` |
+| Diálogo "Fale comigo" | Motion (`AnimatePresence`, `layoutId`, mola) + envio pelo FormSubmit | `src/components/ContactDialog.jsx` |
 
-O site é publicado automaticamente pelo GitHub Pages a cada atualização na branch `main`.
+Motion Primitives, Coconut UI, Watermelon UI e Bklit UI são bibliotecas de componentes para copiar e colar.
+Os componentes daqui foram adaptados a partir delas e usam os pacotes `motion` e `animejs`.
 
-## Sobre o projeto
+React 19 · Vite · Tailwind CSS 4 · anime.js 4 · Motion 12 · react-icons (Lucide)
 
-Site estático em uma página, responsivo e acessível por navegação com âncoras. Apresenta projetos com seus escopos e limitações, habilidades demonstradas por evidências e um formulário de contato processado pelo FormSubmit. O cartucho Artur Boy é um elemento interativo opcional.
+## Rodar localmente
 
-## Executar localmente
+Precisa do Node.js 20 ou mais novo.
 
-Abra `index.html` no navegador ou sirva a raiz do projeto com qualquer servidor HTTP estático. Para exibir uma foto no painel de identidade, adicione `foto-artur.jpg` à raiz.
-
-## Estrutura
-
-```text
-PORTIF-LIO/
-├── index.html
-├── styles.css
-├── index.js
-├── img/logo-asa.svg, img/favicon.svg   logo ASA (Artur Silva Araújo) e ícone da aba
-├── README.md
-└── .github/workflows/deploy-pages.yml
+```bash
+npm install      # instala as dependências
+npm run dev      # abre em http://localhost:5173
+npm run build    # gera a versão final em dist/
+npm run preview  # testa a build localmente
 ```
 
-## Tecnologias
+## Editar o conteúdo
 
-- HTML5 semântico
-- CSS3 responsivo
-- JavaScript puro
-- Google Fonts
+Textos, projetos, links e foto ficam em `src/data/profile.js`.
 
-O formulário depende do serviço FormSubmit e de sua configuração/ativação para o endereço de email informado no HTML.
+- **Foto:** `public/foto.webp`
+- **Screenshots dos projetos:** salve em `public/projects/` e preencha `image` no projeto (ex. `"./projects/radar-local.webp"`). Sem imagem, o card mostra um placeholder gerado.
+- **Gráfico de habilidades:** é calculado sozinho a partir das `tags` de cada projeto.
+
+## Publicação
+
+Cada push na `main` roda `.github/workflows/deploy-pages.yml`, que instala, faz o build e publica `dist/` no GitHub Pages.
+
+## Acessibilidade
+
+Navegação por teclado com foco visível, link "pular para o conteúdo", diálogo com `aria-modal` e fechamento por Esc.
+Quem ativa "reduzir movimento" no sistema vê o site sem animações (CSS, Motion e anime.js).

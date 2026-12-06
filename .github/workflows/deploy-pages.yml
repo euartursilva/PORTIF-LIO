@@ -23,6 +23,14 @@ jobs:
     steps:
       - name: Baixar arquivos do projeto
         uses: actions/checkout@v4
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Gerar build (Vite)
+        run: npm run build
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -30,7 +38,7 @@ jobs:
       - name: Preparar site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4

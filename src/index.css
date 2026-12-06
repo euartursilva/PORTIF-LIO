@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Tokens do tema: quase preto + degradê azul → roxo neon */
+@theme {
+  --color-ink: #07070b;
+  --color-ink-2: #0d0d14;
+  --color-ink-3: #14141d;
+  --color-fog: #ededf3;
+  --color-mist: #9a9aab;
+  --color-dim: #5c5c6e;
+  --color-neon-blue: #4f7cff;
+  --color-neon-violet: #8b5cf6;
+  --color-neon-pink: #d16bff;
+  --color-neon-cyan: #38d9f5;
+
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-border-spin: border-spin 6s linear infinite;
+  --animate-shimmer: shimmer 3.2s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes border-spin {
+    to { --angle: 360deg; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+/* ângulo animável para bordas em conic-gradient */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-neon-violet) 45%, transparent);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-neon-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  /* texto com o degradê neon da marca */
+  .text-neon {
+    background: linear-gradient(100deg, var(--color-neon-blue), var(--color-neon-violet) 45%, var(--color-neon-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-neon {
+    background: linear-gradient(100deg, var(--color-neon-blue), var(--color-neon-violet) 55%, var(--color-neon-pink));
+  }
+  /* borda giratória em degradê (usada nos destaques) */
+  .border-spin {
+    background:
+      linear-gradient(var(--color-ink-2), var(--color-ink-2)) padding-box,
+      conic-gradient(from var(--angle), transparent 0 55%, var(--color-neon-blue) 70%, var(--color-neon-violet) 82%, var(--color-neon-pink) 92%, transparent) border-box;
+    border: 1px solid transparent;
+    animation: var(--animate-border-spin);
+  }
+  /* textura de grade bem sutil */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  /* [Coconut UI] brilho na borda do card que acompanha o cursor */
+  .card-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .card-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(139 92 246 / 0.9),
+      rgb(79 124 255 / 0.5) 30%,
+      transparent 60%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .card-glow:hover::before,
+  .card-glow:focus-within::before {
+    opacity: 1;
+  }
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Acessibilidade: desliga animações e transições para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
